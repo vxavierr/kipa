@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Kipa",
   "version": "0.6.1",
-  "description": "Seus posts salvos do X pousam num canvas em camadas, organizados por categoria e legíveis por qualquer agente. Tudo fica local.",
+  "description": "Seus posts salvos do X ficam num canvas em camadas, organizados por categoria e legíveis por qualquer agente. Tudo fica local.",
   "permissions": [
     "storage",
     "unlimitedStorage",

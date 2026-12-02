@@ -102,8 +102,8 @@ button { cursor: pointer; }
 #bar > * { pointer-events: auto; }
 .brand { display: flex; align-items: center; gap: 8px; justify-self: start; height: 40px; padding: 0 12px; margin-left: -16px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
-.brand .mark { width: 17px; height: 20px; fill: var(--text); flex: none; }
-.brand h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.brand .mark { width: 40px; height: 24px; fill: var(--text); flex: none; }
+.brand h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
 .brand span { color: var(--faint); font-size: 13px; margin-left: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .search { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; background: var(--surface);
   border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
