@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kipa</title>
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="canvas.css">
+</head>
+<body>
+<div id="stage" aria-label="Canvas dos posts salvos">
+  <div id="world"></div>
+</div>
+
+<aside id="rail" aria-label="Kipa">
+  <div class="brand">
+    <svg class="mark" viewBox="0.0 0.0 2157.2 1928.24" aria-hidden="true"><path d="M1297.18 1670.11C1304.69 1669.94 1312.18 1670.48 1319.69 1670.48L1714.42 1670.48C1779.4 1670.48 1837.43 1712.12 1837.43 1781.59C1837.43 1845.59 1784.22 1888.24 1723.63 1888.24L401.14 1888.24C341.04 1888.24 286.36 1845.45 286.36 1781.22C286.36 1712.91 346.01 1670.48 409.09 1670.48L691.45 1670.48C699.03 1670.48 706.6 1669.97 714.18 1670.11L808.96 1442.13C806.82 1435.72 743.89 1414.08 731.14 1407.93C447.23 1270.97 253.91 985.71 253.91 665.22L253.91 634.13C253.91 622.92 255.62 612.95 256.81 602.14C237.85 554.01 40 467.22 40 417.65C40 405.91 45.51 395.75 55.16 389.17C93.27 363.19 218.69 339.08 269.87 321.25C290.73 313.98 319.61 311.26 337.87 298.65C354.68 287.05 365.51 258.28 378.29 242.02C477.31 116.01 618.73 40 780.51 40C857.43 40 933.67 60.82 1002.14 94.88C1275.57 230.87 1295.55 527.75 1496.98 729.18L1530.85 763.05C1626.27 858.47 1759.36 940.13 1891.8 969.97C1934.5 979.59 2088.27 985.24 2099.23 989.61C2110 993.9 2117.2 1005.17 2117.2 1016.65C2117.2 1061.59 1977.51 1192.39 1941.15 1223.67C1836.56 1313.64 1713.91 1383.11 1583.29 1427.68C1553.73 1437.76 1385.59 1472.63 1376.97 1479.52C1364.06 1489.84 1303.71 1646.11 1297.18 1670.11ZM674.08 301.84C607.14 301.84 553.92 361.52 553.92 426.6C553.92 495.01 608.5 551.24 677.17 551.24C746.15 551.24 805.91 498.02 805.91 426.55C805.91 352.95 743.69 301.84 674.08 301.84ZM987.18 1478.11C961.53 1518.33 917.14 1624.6 906.18 1671.11L1105.18 1671.11C1124.56 1628.49 1173.79 1532.53 1178.18 1490.11C1170.82 1488.68 1163.18 1488.68 1155.56 1488.68L1110.96 1488.68C1071.5 1488.68 1025.39 1487.3 987.18 1478.11Z"/></svg>
+    <h1>Kipa</h1><span id="total"></span>
+  </div>
+  <nav id="legend" aria-label="Categorias"></nav>
+  <div id="state"></div>
+</aside>
+
+<header id="bar">
+  <div id="crumb">
+    <button id="back" aria-label="Voltar" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5"/></svg></button>
+    <b id="where"></b><span id="wcount"></span>
+  </div>
+  <label class="search">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+    <input id="q" type="search" placeholder="Buscar nos salvos" autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+  </label>
+  <div id="kinds" role="group" aria-label="Filtrar por tipo"></div>
+  <select id="sort" aria-label="Ordenar">
+    <option value="recent">Mais recentes</option>
+    <option value="saved">Mais salvos</option>
+    <option value="author">Por autor</option>
+  </select>
+  <div class="actions">
+    <button id="more" aria-label="Mais ações" aria-haspopup="menu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="1.25"/><circle cx="8" cy="8" r="1.25"/><circle cx="13" cy="8" r="1.25"/></svg></button>
+    <input id="file" type="file" accept=".json,.jsonl,application/json" hidden>
+  </div>
+</header>
+
+<div id="zoom">
+  <button id="zout" aria-label="Diminuir zoom">−</button>
+  <button id="zpct" aria-label="Ir para 100%">100%</button>
+  <button id="zin" aria-label="Aumentar zoom">+</button>
+  <span class="sep"></span>
+  <button id="fit">Ver tudo</button>
+</div>
+
+<section id="empty" hidden>
+  <h1>Nenhum post salvo ainda</h1>
+  <p>Entre no X neste navegador e sincronize. Depois disso os salvos entram sozinhos.</p>
+  <div class="row">
+    <button id="sync2" class="primary">Sincronizar</button>
+    <button id="import2">Importar arquivo</button>
+  </div>
+</section>
+
+<aside id="reader" aria-label="Post salvo" hidden></aside>
+<div id="menu" role="menu" hidden></div>
+<div id="toast" role="status" hidden></div>
+
+<script src="../src/lib/parse.js"></script>
+<script src="../src/lib/categorize.js"></script>
+<script src="../src/lib/db.js"></script>
+<script src="ext.js"></script>
+<script src="canvas.js"></script>
+</body>
+</html>

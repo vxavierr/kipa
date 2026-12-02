@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Kipa",
+  "version": "0.6.1",
+  "description": "Seus posts salvos do X pousam num canvas em camadas, organizados por categoria e legíveis por qualquer agente. Tudo fica local.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://kipa.localhost/*"
+  ],
+  "background": {
+    "service_worker": "src/sw.js"
+  },
+  "action": {
+    "default_title": "Abrir o Kipa",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "src/lib/parse.js",
+        "src/inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "src/lib/sync.js",
+        "src/bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAll6VO5edhHryAyhyzUyXZ+jLU0/k5Gj8MF4y5Od88ymeuFeLrlBsUBifesVsKsE9ie11slDgLplt+U2ydg/g7eAZ0nEao7HDpRPENGdVii+Y8zF15S+1Vtvg/g+snWGCvM3BSMtz2QPOgUqzzp9DyEWdkEawRBM1JIC7zruVjpXKhsTKZLYBGo1Cxcuo8La111JKhgxoIuto3BiZ9/btA4DQZNE5he1rSCxTEC6zVT8ukY1wo1N+BLx6/EPUf//vrIeCP7+9Lk0d8osQJbm0ZoGnnvJXpRWdqhi2CmMABKq7QwJtKYvf3rMVW73yOgGqtbij17MKWH4C1vWdii04fQIDAQAB",
+  "externally_connectable": {
+    "matches": [
+      "https://kipa.localhost/*"
+    ]
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

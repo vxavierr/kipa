@@ -1,0 +1,27 @@
+# cópias de segurança e artefatos locais
+*.bak-*
+canvas.bak-*/
+__pycache__/
+*.pyc
+
+# capturas de tela com salvos reais de quem desenvolve
+prints/
+
+# estudos e intermediários da marca (o que vale está em marca/master e icons/)
+marca/g2/
+marca/g3/
+marca/g5/
+marca/g6/
+marca/g7/
+icons/_folha.png
+marca/REGISTRO.md
+
+# servidor antigo de desenvolvimento
+tools/dev-server.mjs
+
+# roteiros de teste visual com ids de posts reais
+tools/qa/*.json
+
+# capturas da revisão visual (têm salvos reais)
+.taste-skill/
+marca/kipa/
