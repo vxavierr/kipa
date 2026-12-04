@@ -25,3 +25,6 @@ tools/qa/*.json
 # capturas da revisão visual (têm salvos reais)
 .taste-skill/
 marca/kipa/
+
+# pacote gerado para a loja
+loja/*.zip

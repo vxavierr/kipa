@@ -39,6 +39,8 @@ façam sentido para mim. Me pergunte só o que estiver marcado como pergunta no 
 
 ## Ler os salvos depois de instalado
 
+O `setup.sh` liga a skill `kipa` (`skills/kipa/SKILL.md`) em `~/.claude/skills` e `~/.agents/skills` quando existem; `./setup.sh --check` mostra `skill_agentes`. Sem ela, os comandos abaixo bastam.
+
 ```bash
 kipa search "infinite canvas"
 kipa show <id>            # texto inteiro, links, mídia
