@@ -48,6 +48,7 @@ state() {
   "python3": $(have python3 && echo true || echo false),
   "host_nativo_registrado": $(host_registered && echo true || echo false),
   "cli_kipa": $(have kipa && echo true || echo false),
+  "skill_agentes": $([[ -L "$HOME/.claude/skills/kipa" || -L "$HOME/.agents/skills/kipa" ]] && echo true || echo false),
   "servidor_local": $(server_up && echo true || echo false),
   "endereco_do_canvas": "$url",
   "posts_no_arquivo": $(posts),
@@ -67,6 +68,9 @@ if [[ "$MODE" == "--uninstall" ]]; then
   fi
   if [[ -f "$OLD_UNIT" ]]; then systemctl --user disable --now salvos-canvas 2>/dev/null || true; unlink "$OLD_UNIT"; fi
   "$HERE/host/install.sh" --remove
+  for d in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+    [[ -L "$d/kipa" && "$(readlink "$d/kipa")" == "$HERE/skills/kipa" ]] && unlink "$d/kipa"
+  done
   echo "Desinstalado. Remova a extensão em chrome://extensions. Dados preservados em $DATA."
   exit 0
 fi
@@ -79,6 +83,14 @@ migrate_old
 "$HERE/host/install.sh"
 
 host_registered || echo "    Aviso: nenhum Chrome, Chromium ou Brave encontrado nesta conta. Abra o navegador uma vez e rode ./setup.sh de novo."
+
+echo "    skill 'kipa' para agentes"
+for d in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+  [[ -d "$d" ]] || continue
+  if [[ -L "$d/kipa" && "$(readlink "$d/kipa")" == "$HERE/skills/kipa" ]]; then echo "      $d/kipa já ligada"
+  elif [[ -e "$d/kipa" ]]; then echo "      $d/kipa já existe e não é do Kipa; deixei como está"
+  else ln -s "$HERE/skills/kipa" "$d/kipa" && echo "      ligada em $d/kipa"; fi
+done
 
 echo "2/3 Servidor local do canvas"
 if server_up; then
