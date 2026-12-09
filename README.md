@@ -43,11 +43,13 @@ Requisitos: `python3` para o arquivo que os agentes leem; `node` é opcional e d
 - Busca com `/` e filtros por tipo (imagem, vídeo, link), que se somam: as setas andam só pelo que sobrou, sem sair do campo. Fora da busca, setas ou j/k andam pela categoria e 1 a 9 pulam de categoria.
 - Ordem dentro da categoria: mais recentes, mais salvos ou por autor.
 - Voltar funciona: a categoria e o post abertos ficam no endereço, então o botão de voltar fecha o post e depois sai da categoria, e dá para copiar o link de um post dentro do Kipa.
-- Arquivo para agentes: `~/.local/share/kipa/kipa.json` e a CLI `kipa`.
+- Arquivo para agentes: `~/.local/share/kipa/kipa.json`, a CLI `kipa` e a skill `kipa`, que o instalador liga em `~/.claude/skills` e `~/.agents/skills` quando essas pastas existem. Com ela, é só perguntar ao agente "o que eu salvei sobre X?".
 - Organização por pedido: um agente cria categorias e move posts pela CLI, e a extensão aplica.
 - Tema claro e escuro, exportar e importar JSON.
 
 ## Para agentes
+
+A skill em [`skills/kipa/SKILL.md`](skills/kipa/SKILL.md) ensina o agente a usar a CLI. Em agente que não lê skills, aponte para esse arquivo.
 
 ```bash
 kipa stats
