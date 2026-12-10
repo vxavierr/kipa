@@ -3,7 +3,9 @@
 //  'web':  aberto em https://kipa.localhost com a extensão instalada (fala com ela por mensagem);
 //  'file': sem extensão neste navegador (agente, outro perfil): só leitura a partir de /kipa.json.
 (() => {
-  const EXT_ID = 'lkfnopdbbhjcnlkbbiobegoegjmimhhb';
+  // Id da versão da Chrome Web Store e id fixo da cópia de desenvolvimento (campo key do manifest).
+  const EXT_IDS = ['cmaafpfpdkmmpnldbaplddkdlemfcmoo', 'lkfnopdbbhjcnlkbbiobegoegjmimhhb'];
+  let EXT_ID = EXT_IDS[0];
   const rt = typeof chrome !== 'undefined' && chrome.runtime ? chrome.runtime : null;
   const listeners = [];
   const emit = (m) => { if (m && m.type === 'xsc:changed') for (const f of listeners) f(m); };
@@ -86,7 +88,16 @@
     Ext.ready = new Promise((res) => {
       let done = false;
       const fin = (ok) => { if (done) return; done = true; if (ok) { useWeb(); res(); } else useFile().then(res); };
-      try { rt.sendMessage(EXT_ID, { type: 'xsc:ping' }, (r) => { void rt.lastError; fin(!!(r && r.ok)); }); } catch (e) { fin(false); }
+      // Pergunta aos dois ids; fica com o primeiro que responder.
+      let pending = EXT_IDS.length;
+      for (const id of EXT_IDS) {
+        try {
+          rt.sendMessage(id, { type: 'xsc:ping' }, (r) => {
+            void rt.lastError;
+            if (r && r.ok && !done) { EXT_ID = id; fin(true); } else if (--pending === 0) fin(false);
+          });
+        } catch (e) { if (--pending === 0) fin(false); }
+      }
       setTimeout(() => fin(false), 2500);
     });
   } else {

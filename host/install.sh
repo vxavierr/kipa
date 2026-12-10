@@ -5,7 +5,9 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 NAME="com.kipa.host"
-ID="$(tr -d '[:space:]' < "$HERE/extension-id.txt")"
+# Um id por linha: o da Chrome Web Store e o da cópia de desenvolvimento.
+ORIGINS="$(grep -oE '^[a-p]{32}' "$HERE/extension-id.txt" | sed 's|.*|"chrome-extension://&/"|' | paste -sd, - | sed 's/,/, /g')"
+[[ -n "$ORIGINS" ]] || { echo "host/extension-id.txt sem id válido"; exit 1; }
 # Linux (Chrome, Chromium, Brave) e macOS (Chrome, Chromium). Só registra onde o navegador existe.
 DIRS=("$HOME/.config/google-chrome/NativeMessagingHosts" "$HOME/.config/chromium/NativeMessagingHosts"
       "$HOME/.config/BraveSoftware/Brave-Browser/NativeMessagingHosts"
@@ -44,7 +46,7 @@ for d in "${DIRS[@]}"; do
   "description": "Kipa: grava os salvos do X em arquivo local",
   "path": "$HERE/kipa_host.py",
   "type": "stdio",
-  "allowed_origins": ["chrome-extension://$ID/"]
+  "allowed_origins": [$ORIGINS]
 }
 JSON
   echo "Host registrado em $d/$NAME.json"
