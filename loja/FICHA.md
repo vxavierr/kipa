@@ -1,6 +1,6 @@
 # Ficha da Chrome Web Store
 
-Rascunho de 2026-12-02. Textos para colar no painel do desenvolvedor. Nada aqui foi enviado.
+Rascunho de 2026-12-02. Atualizado em 2026-12-09 21:10 BRT: item criado como rascunho no painel (conta jvxavierr@gmail.com), id `cmaafpfpdkmmpnldbaplddkdlemfcmoo`, pacote 0.6.2, ficha, capturas, privacidade e instruções de teste preenchidas pelo Lince no Zen. Não enviado para análise.
 
 ## Pacote
 
@@ -66,11 +66,23 @@ Ler os posts salvos pelo usuário no X e organizá-los num canvas local.
 ## Imagens
 
 - Ícone da loja: `icons/icon-128.png` (pronto).
-- Capturas: de 1 a 5, em 1280×800. Pendente da decisão sobre mostrar salvos reais.
-- Peça pequena de divulgação (440×280) e faixa (1400×560): opcionais; sem a pequena a extensão aparece depois das que têm.
+- Capturas (2026-12-09 19:17 BRT): cinco propostas em `loja/capturas/`, todas 1280×800, tiradas do canvas real com `tools/qa/qa.mjs` e os dados congelados do filme: `1-categoria`, `2-leitor`, `3-busca`, `4-camadas`, `5-claro`. Mostram salvos reais, com nome e foto de terceiros; João aprovou subir assim em 2026-12-09 19:30 BRT. A `3-busca` é a mais fraca: a busca apaga o que não bate e sobram poucos cartões acesos.
+- Peça pequena de divulgação (440×280) e faixa (1400×560): opcionais; sem a pequena a extensão aparece depois das que têm. Não feitas.
 
 ## Pendências antes de enviar
 
 - Conta de desenvolvedor, taxa única e verificação em duas etapas (do dono).
-- Depois do primeiro envio, a loja mostra o id público. Se for diferente do id de desenvolvimento, incluir o novo em `host/extension-id.txt` e em `canvas/ext.js`, senão o arquivo local e o `kipa.localhost` não funcionam para quem instalar pela loja.
+- Política de privacidade: o endereço da ficha aponta para a `main` e devolve 404 (conferido em 2026-12-09 19:10 BRT), porque `PRIVACIDADE.md` ainda está só no PR #1. Resolvido: o PR #1 entrou na `main` em 2026-12-09 (merge `a6a2a19`) e o endereço responde 200.
+- Id público (resolvido em 2026-12-09): a loja deu `cmaafpfpdkmmpnldbaplddkdlemfcmoo`. `canvas/ext.js` tenta os dois ids (loja e desenvolvimento) e `host/install.sh` registra os dois em `allowed_origins`, lidos de `host/extension-id.txt`; a cópia de desenvolvimento mantém o `key` e o id antigo, sem perder os dados locais. Nota antiga: pelo guia do campo `key` (developer.chrome.com/docs/extensions/reference/manifest/key), o caminho é subir o zip como item novo sem publicar, abrir a aba Package, copiar a chave em "View public key" e colocá-la no `key` do `manifest.json`. A cópia de desenvolvimento passa a ter o id da loja. Depois, trocar o id em `host/extension-id.txt` e em `canvas/ext.js` (hoje `lkfnopdbbhjcnlkbbiobegoegjmimhhb`) e rodar `host/install.sh` de novo; sem isso o arquivo local e o `kipa.localhost` não funcionam para quem instalar pela loja.
+- Pacote: `kipa-0.6.1.zip` conferido contra `src/`, `canvas/` e `icons/` em 2026-12-09, sem diferença.
 - Interface só em português por enquanto.
+
+## Enviado para análise (2026-12-09 20:00 BRT)
+
+Status no painel: "Revisão pendente", com publicação automática depois da aprovação, visibilidade pública, sem custo. E-mail de contato jvxavierr@gmail.com verificado; as três declarações de uso de dados marcadas. O pacote 0.6.2 saiu da branch `feat/kipa-loja-id`, ainda sem commit.
+
+### Antes faltava (2026-12-09 21:10 BRT)
+
+- E-mail de contato do editor em Configurações, verificado por link no próprio e-mail. Fica público na página da loja.
+- As três declarações de uso de dados na aba Privacidade (não vende nem transfere a terceiros; não usa para fim alheio ao propósito; não usa para crédito ou empréstimo).
+- Clique em "Enviar para análise".
